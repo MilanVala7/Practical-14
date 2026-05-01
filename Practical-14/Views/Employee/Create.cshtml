@@ -1,0 +1,25 @@
+﻿@model Practical_14.Models.Employee
+
+<h2>Create Employee</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <p>
+        Name: @Html.TextBoxFor(m => m.Name)
+        @Html.ValidationMessageFor(m => m.Name)
+    </p>
+
+    <p>
+        DOB: @Html.TextBoxFor(m => m.DOB, "{0:yyyy-MM-dd}", new { type = "date" })
+    </p>
+
+    <p>
+        Age: @Html.TextBoxFor(m => m.Age)
+    </p>
+
+    <input type="submit" value="Save" class="btn btn-success" />
+}
+
+<p>@Html.ActionLink("Back to List", "Index")</p>

@@ -1,0 +1,10 @@
+﻿@model Practical_14.Models.Employee
+
+<h2>Employee Details</h2>
+
+<p><b>Name:</b> @Model.Name</p>
+<p><b>DOB:</b> @Model.DOB.ToShortDateString()</p>
+<p><b>Age:</b> @Model.Age</p>
+
+<p>@Html.ActionLink("Back to List", "Index")</p>
+

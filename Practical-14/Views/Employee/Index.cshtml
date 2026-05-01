@@ -1,0 +1,44 @@
+﻿@model IEnumerable<Practical_14.Models.Employee>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<input type="text" id="searchBox" class="form-control" placeholder="Search By Name" />
+
+<br />
+
+<div id="employeeTable">
+    @Html.Action("Search", "Employee", new { s = "", page = 1 })
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script>
+
+        function loadData(s, page) {
+            $.ajax({
+                url: '@Url.Action("Search", "Employee")',
+                data: { s: s, page: page },
+                success: function (data) {
+                $("#employeeTable").html(data);
+                }
+            });
+        }
+        $(document).ready(function () {
+            $('#searchBox').on('keyup', function () {
+                let term = $(this).val();
+                loadData(term, 1);
+                console.log(`search term is ${term}`)
+            });
+
+            $(document).on('click', '.page-link', function (e) {
+                e.preventDefault();
+                let page = $(this).data('page');
+                let term = $('#searchBox').val();
+                loadData(term, page);
+            });
+        });
+    </script>
+}

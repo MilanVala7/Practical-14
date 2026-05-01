@@ -1,0 +1,25 @@
+﻿@model Practical_14.Models.Employee
+
+<h2>Edit Employee</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.Id)
+
+    <p>
+        Name: @Html.TextBoxFor(m => m.Name)
+    </p>
+
+    <p>
+        DOB: @Html.TextBoxFor(m => m.DOB, "{0:yyyy-MM-dd}", new { type = "date" })
+    </p>
+
+    <p>
+        Age: @Html.TextBoxFor(m => m.Age)
+    </p>
+
+    <input type="submit" value="Update" class="btn btn-warning" />
+}
+
+<p>@Html.ActionLink("Back to List", "Index")</p>
